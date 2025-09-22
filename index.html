@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Rennan Díaz Carvalho Villamizar</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:"Arial",sans-serif; background:#f4f4f9; color:#333; scroll-behavior:smooth; }
+
+    /* Cabeçalho */
+    header { background:#1a1a1a; color:#fff; padding:20px 0; position:sticky; top:0; z-index:1000; box-shadow:0 2px 5px rgba(0,0,0,0.3);}
+    header .container { display:flex; justify-content:space-between; align-items:center; width:90%; margin:auto; }
+    header h1 { font-size:1.8rem; color:#ff9800; }
+    header nav ul { list-style:none; display:flex; gap:25px; }
+    header nav ul li a { color:#fff; text-decoration:none; font-weight:bold; transition:color 0.3s; }
+    header nav ul li a:hover { color:#ff9800; }
+
+    /* Seções */
+    .section { padding:60px 0; opacity:0; transform:translateY(50px); transition:all 0.8s ease; }
+    .section.visible { opacity:1; transform:translateY(0); }
+    .section h2 { text-align:center; margin-bottom:30px; color:#1a1a1a; font-size:2rem; }
+
+    .container { width:90%; margin:auto; }
+    .bg-light { background:#fff; }
+
+    /* Sobre Mim */
+    #sobre .subsection { margin-bottom:30px; padding:20px; border-radius:12px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.05); transition:transform 0.3s, box-shadow 0.3s; }
+    #sobre .subsection:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.1); }
+    #sobre .subsection h3 { color:#ff9800; margin-bottom:15px; }
+    #sobre .subsection p { font-size:1rem; line-height:1.7; }
+
+    /* Grid Projetos */
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+    .card { background:#fff; padding:25px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:transform 0.3s, box-shadow 0.3s; text-align:center; }
+    .card:hover { transform:translateY(-10px); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+    .card h3 { margin-bottom:15px; color:#ff9800; }
+    .card p { font-size:0.95rem; }
+
+    /* Botão */
+    .btn { display:inline-block; padding:12px 25px; background:#ff9800; color:#fff; text-decoration:none; border-radius:25px; font-weight:bold; transition:background 0.3s, transform 0.3s; margin-top:10px; }
+    .btn:hover { background:#e68a00; transform:translateY(-3px); }
+
+    /* Gráfico */
+    #grafico img { display:block; max-width:300px; margin:20px auto; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2); transition:transform 0.3s; }
+    #grafico img:hover { transform:scale(1.05); }
+
+    /* Contato */
+    #contato ul { list-style:none; text-align:center; }
+    #contato ul li { margin:15px 0; }
+    #contato a { display:inline-block; padding:12px 25px; background:#ff9800; color:#fff; text-decoration:none; border-radius:25px; font-weight:bold; transition:background 0.3s, transform 0.3s; }
+    #contato a:hover { background:#e68a00; transform:translateY(-3px); }
+
+    /* Rodapé */
+    footer { background:#1a1a1a; color:#fff; text-align:center; padding:20px 0; margin-top:20px; }
+
+    /* Tooltip */
+    .tooltip { position: relative; display: inline-block; cursor: default; }
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: max-content;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 6px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+    /* Pulse animation */
+    .pulse { display:inline-block; animation:pulse 2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+    @media(max-width:768px) {
+      header .container { flex-direction:column; gap:15px; }
+      header nav ul { flex-direction:column; gap:15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container">
+      <h1>Rennan Labs</h1>
+      <nav>
+        <ul>
+          <li><a href="#sobre">Sobre Mim</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#grafico">Gráfico</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sobre Mim -->
+  <section id="sobre" class="section">
+    <div class="container">
+      <h2>Sobre Mim</h2>
+      <div class="subsection">
+        <h3>Apresentação</h3>
+        <p>
+          Meu nome é <strong>Rennan Díaz Carvalho Villamizar</strong>, tenho 21 anos e moro em <strong>Barcelona, Espanha</strong>.
+          Sou estudante de <strong>Ciência da Computação na Cruzeiro do Sul Virtual</strong> e sou apaixonado por tecnologia, inovação e programação.
+          Tenho grande interesse em <strong>desenvolvimento de sistemas</strong> e em aplicar soluções criativas para resolver problemas do mundo real.
+        </p>
+      </div>
+      <div class="subsection">
+        <h3>Por que criei este portfólio</h3>
+        <p>
+          Criei este portfólio já no <strong>primeiro semestre</strong> porque acredito que registrar minha jornada desde o início é essencial para acompanhar minha evolução,
+          dar visibilidade ao meu aprendizado e construir, passo a passo, minha identidade profissional.
+          Além disso, considero que um portfólio é uma ótima ferramenta para praticar, organizar projetos e mostrar iniciativa, dedicação e vontade de crescer mesmo no início da carreira.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projetos" class="section bg-light">
+    <div class="container">
+      <h2>Projetos</h2>
+      <div id="repos-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- Gráfico -->
+  <section id="grafico" class="section">
+    <div class="container">
+      <h2>Estatísticas de Linguagens</h2>
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RekkoN-Dev&layout=compact&theme=radical" alt="Linguagens mais usadas">
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section bg-light">
+    <div class="container">
+      <h2>Contato</h2>
+      <ul>
+        <li><a href="https://github.com/RekkoN-Dev" target="_blank">Meu GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 - Rennan Díaz Carvalho Villamizar | Todos os direitos reservados</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Animação seções ao rolar
+    const sections = document.querySelectorAll('.section');
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      sections.forEach(section => {
+        if(section.getBoundingClientRect().top < windowHeight - 100) section.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Cores, ícones e nomes das linguagens
+    const languageData = {
+      "JavaScript": {color:"#f0db4f", icon:"🟨", name:"JavaScript"},
+      "Python": {color:"#306998", icon:"🐍", name:"Python"},
+      "Java": {color:"#b07219", icon:"☕", name:"Java"},
+      "C": {color:"#555555", icon:"💻", name:"C"},
+      "C++": {color:"#f34b7d", icon:"💾", name:"C++"},
+      "HTML": {color:"#e34c26", icon:"📄", name:"HTML"},
+      "CSS": {color:"#264de4", icon:"🎨", name:"CSS"},
+      "PHP": {color:"#8892be", icon:"🐘", name:"PHP"}
+    };
+
+    const username = "RekkoN-Dev";
+    const reposGrid = document.getElementById("repos-grid");
+
+    fetch(`https://api.github.com/users/${username}/repos?sort=updated`)
+      .then(res => res.json())
+      .then(repos => {
+        repos.forEach(repo => {
+          fetch(repo.languages_url)
+            .then(res => res.json())
+            .then(langs => {
+              const langList = Object.keys(langs).join(", ") || "Sem linguagem detectada";
+              let primaryLang = Object.keys(langs)[0] || "Outro";
+              let color = languageData[primaryLang]?.color || "#1a1a1a";
+              let icon = languageData[primaryLang]?.icon || "❔";
+              let langName = languageData[primaryLang]?.name || "Outro";
+
+              const card = document.createElement("div");
+              card.classList.add("card");
+              card.style.borderTop = `5px solid ${color}`;
+              card.innerHTML = `
+                <h3>
+                  ${repo.name} 
+                  <span class="tooltip pulse">${icon}<span class="tooltiptext">${langName}</span></span>
+                </h3>
+                <p>${repo.description || "Sem descrição"}</p>
+                <p><strong>Linguagens:</strong> ${langList}</p>
+                <a href="${repo.html_url}" target="_blank" class="btn">Ver Projeto</a>
+              `;
+              reposGrid.appendChild(card);
+            });
+        });
+      })
+      .catch(err => console.error(err));
+  </script>
+</body>
+</html>
